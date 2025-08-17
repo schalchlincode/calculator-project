@@ -1,0 +1,24 @@
+.display {
+  width: 250px; /* same as 3 buttons wide + gaps */
+  height: 25px; /* height of one button */
+  font-size: 2rem;
+  text-align: right;
+  padding: 10px;
+  border: 2px solid #333;
+  margin-bottom: 10px;
+  background: #eee;
+}
+
+.top-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* two equal columns */
+  gap: 10px; /* same spacing as other buttons */
+  width: 250px; /* match display/buttons width */
+  margin-bottom: 10px;
+}
+
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 80px); /* 3 buttons per row */
+  gap: 10px;
+}
