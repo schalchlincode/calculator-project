@@ -1,0 +1,24 @@
+.calculator {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 400px;
+}
+
+.display {
+  grid-column: span 4;
+  height: 60px;
+  text-align: right;
+  border-style: solid;
+}
+
+.top-row {
+  grid-column: span 2;
+}
+
+.button-grid {
+  grid-column: span 4;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
