@@ -18,8 +18,17 @@ function add(num1, num2) {
 }
 
 const display = document.getElementById("calc-display");
-
+const clearBtn = document.getElementById("clear");
+const deleteBtn = document.getElementById("delete");
 const digitButtons = document.querySelectorAll("[data-digit");
+
+clearBtn.addEventListener("click", () => {
+  display.textContent = "0";
+});
+
+deleteBtn.addEventListener("click", () => {
+  display.textContent = display.textContent.slice(0, -1) || "0";
+});
 
 function appendDigit(digit) {
   if (display.textContent === "0") {
