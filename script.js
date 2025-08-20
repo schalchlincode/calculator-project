@@ -19,12 +19,18 @@ function add(num1, num2) {
 
 const display = document.getElementById("calc-display");
 
-const btn1 = document.getElementById("btn1");
+const digitButtons = document.querySelectorAll("[data-digit");
 
-btn1.addEventListener("click", function () {
+function appendDigit(digit) {
   if (display.textContent === "0") {
-    display.textContent = "1";
+    display.textContent = digit;
   } else {
-    display.textContent += "1";
+    display.textContent += digit;
   }
+}
+
+digitButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    appendDigit(btn.dataset.digit);
+  });
 });
