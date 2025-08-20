@@ -20,7 +20,14 @@ function add(num1, num2) {
 const display = document.getElementById("calc-display");
 const clearBtn = document.getElementById("clear");
 const deleteBtn = document.getElementById("delete");
-const digitButtons = document.querySelectorAll("[data-digit");
+const digitButtons = document.querySelectorAll("[data-digit]");
+
+let firstOperand = null;
+let currentOperator = null;
+let shouldResetDisplay = false;
+
+const plusBtn = document.getElementById("plus");
+const equalsBtn = document.getElementById("equals");
 
 clearBtn.addEventListener("click", () => {
   display.textContent = "0";
@@ -31,8 +38,9 @@ deleteBtn.addEventListener("click", () => {
 });
 
 function appendDigit(digit) {
-  if (display.textContent === "0") {
+  if (display.textContent === "0" || shouldResetDisplay) {
     display.textContent = digit;
+    shouldResetDisplay = false;
   } else {
     display.textContent += digit;
   }
@@ -42,4 +50,23 @@ digitButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     appendDigit(btn.dataset.digit);
   });
+});
+
+plusBtn.addEventListener("click", () => {
+  firstOperand = Number(display.textContent);
+  currentOperator = "add";
+  shouldResetDisplay = true;
+});
+
+equalsBtn.addEventListener("click", () => {
+  if (currentOperator === "add" && firstOperand !== null) {
+    const secondOperand = Number(display.textContent);
+    const result = add(firstOperand, secondOperand);
+
+    display.textContent = String(result);
+
+    firstOperand = null;
+    currentOperator = null;
+    shouldResetDisplay = true;
+  }
 });
