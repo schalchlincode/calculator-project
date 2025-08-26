@@ -26,7 +26,7 @@ let firstOperand = null;
 let currentOperator = null;
 let shouldResetDisplay = false;
 
-const plusBtn = document.getElementById("plus");
+const operatorButtons = document.querySelectorAll("[data-operator]");
 const equalsBtn = document.getElementById("equals");
 
 clearBtn.addEventListener("click", () => {
@@ -52,16 +52,34 @@ digitButtons.forEach((btn) => {
   });
 });
 
-plusBtn.addEventListener("click", () => {
-  firstOperand = Number(display.textContent);
-  currentOperator = "add";
-  shouldResetDisplay = true;
+operatorButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    firstOperand = Number(display.textContent);
+
+    currentOperator = btn.dataset.operator;
+    shouldResetDisplay = true;
+  });
 });
 
+function operate(op, a, b) {
+  switch (op) {
+    case "add":
+      return add(a, b);
+    case "subtract":
+      return subtract(a, b);
+    case "multiply":
+      return multiply(a, b);
+    case "divide":
+      return divide(a, b);
+    default:
+      return b;
+  }
+}
+
 equalsBtn.addEventListener("click", () => {
-  if (currentOperator === "add" && firstOperand !== null) {
+  if (currentOperator && firstOperand !== null) {
     const secondOperand = Number(display.textContent);
-    const result = add(firstOperand, secondOperand);
+    const result = operate(currentOperator, firstOperand, secondOperand);
 
     display.textContent = String(result);
 
